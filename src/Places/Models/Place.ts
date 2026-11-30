@@ -11,6 +11,9 @@ import { Meta } from "@src/Moderation/Schemas/MetaSchema";
 import { PlaceSchema } from "@src/Places/Schemas/PlaceSchema";
 import { PostalAddress } from "@src/Places/Schemas/PostalAddressSchema";
 // import { Room } from "@src/Places/Schemas/RoomSchema";
+import { generateEntityContent } from "@src/GeneratedContent/GenerateContent";
+import { UriObject } from "@src/Database/Schemas/URISchema";
+import { SameAs } from "@src/Database/Schemas/SameAsSchema";
 
 class Place extends AbstractModel {
     /** @protected @static Singleton instance */
@@ -44,6 +47,7 @@ class Place extends AbstractModel {
 
     public registerIndexes(): void {
         //Indexes
+        Place._instance.schema.index({ uri: 1 });
         Place._instance.schema.index(
             {
                 name: "text",
@@ -137,9 +141,13 @@ class Place extends AbstractModel {
             nomatimObject: {
                 type: Object,
             },
+            // sameAs: {
+            //     type: [SameAs.schema],
+            // },
             meta: {
                 type: Meta.schema,
             },
+            uri: UriObject.field,
         },
         {
             toJSON: { virtuals: true },
@@ -181,7 +189,9 @@ class Place extends AbstractModel {
             // rooms: document.rooms ?? [],
             placeType: document.placeType ?? [],
             nomatimObject: document.nomatimObject ?? {},
-            meta: document.meta ?? "",
+            // sameAs: document.sameAs ?? [],
+            meta: document.meta ?? {},
+            uri: document.uri ?? "",
             type: document.type ?? "",
             createdAt: document.createdAt ?? "",
             updatedAt: document.updatedAt ?? "",
