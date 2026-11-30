@@ -1,6 +1,6 @@
 {
     "name": "bdsolapi",
-    "version": "1.0.5",
+    "version": "1.1.0",
     "description": "La BDSOL disponible grâce à docker, avec toutes ses facettes. Principalement pour le developpement.",
     "main": "src/server.ts",
     "private": true,
@@ -60,7 +60,7 @@
         "lodash.deburr": "^4.1.0",
         "mime-db": "^1.54.0",
         "mime-types": "^2.1.35",
-        "mongodb": "^7.9.0",
+        "mongodb": "7.9.1",
         "mongoose": "^9.12.1",
         "mongoose-slug-updater": "^3.3.0",
         "multer": "^2.5.0",
