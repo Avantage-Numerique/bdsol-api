@@ -106,14 +106,14 @@ class Place extends AbstractModel {
             // },
             latitude: {
                 type: String,
-                required: true,
-                validate: {
-                    validator: (value: string) => {
-                        const n = Number(value);
-                        return value.trim() !== "" && Number.isFinite(n) && n >= -90 && n <= 90;
-                    },
-                    message: "Latitude must be a number between -90 and 90",
-                },
+                // required: true,
+                // validate: {
+                //     validator: (value: string) => {
+                //         const n = Number(value);
+                //         return value.trim() !== "" && Number.isFinite(n) && n >= -90 && n <= 90;
+                //     },
+                //     message: "Latitude must be a number between -90 and 90",
+                // },
             },
             longitude: {
                 type: String,
