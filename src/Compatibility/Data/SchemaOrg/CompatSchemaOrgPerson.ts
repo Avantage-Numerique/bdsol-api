@@ -41,11 +41,12 @@ export const compatibilityDBPersonToSchemaOrg: CompatibilityOntology = {
             },
             telephone: {
                 fields: ["contactPoint.tel"],
-                export: (doc) => doc.contactPoint?.tel,
+                export: (doc) =>
+                    `${doc.contactPoint?.tel?.num ? doc.contactPoint?.tel?.num : ""}${doc.contactPoint?.tel?.ext ? " #" + doc.contactPoint?.tel?.ext : ""}`,
             },
             url: {
                 fields: ["contactPoint.website"],
-                export: (doc) => doc.contactPoint?.website,
+                export: (doc) => doc.contactPoint?.website?.url,
             },
             //schema:mediaObject ??
         },

@@ -37,16 +37,17 @@ export const compatibilityDBProjectToSchemaOrg: CompatibilityOntology = {
             export: (doc) => doc.contactPoint,
         }, */
             email: {
-                fields: ["email"],
-                export: (doc) => doc.contactPoint?.email,
+                fields: ["contactPoint.email.address"],
+                export: (doc) => doc.contactPoint?.email?.address,
             },
             telephone: {
-                fields: ["tel"],
-                export: (doc) => doc.contactPoint?.tel,
+                fields: ["contactPoint.tel"],
+                export: (doc) =>
+                    `${doc.contactPoint?.tel?.num ? doc.contactPoint?.tel?.num : ""}${doc.contactPoint?.tel?.ext ? " #" + doc.contactPoint?.tel?.ext : ""}`,
             },
             url: {
-                fields: ["website"],
-                export: (doc) => doc.contactPoint?.website,
+                fields: ["contactPoint.website"],
+                export: (doc) => doc.contactPoint?.website?.url,
             },
             /* "location": {
             fields: ["location"],
