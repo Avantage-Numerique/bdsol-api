@@ -64,9 +64,8 @@ class JSONLDController {
 
     /**
      *
-     * @param document database entity as a mongo document
-     * @param contextMode "url" or "inline", defaults to "inline"
-     * @param contextUrl defaults to avnu context
+     * @param document {any} database entity as a mongo document
+     * @param ontology {string} defaults to avnu context = Schema.org
      * @returns
      */
     public createJsonLDForDocument(document: any, ontology: string): any {
