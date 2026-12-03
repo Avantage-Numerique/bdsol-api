@@ -11,7 +11,6 @@ import { Meta } from "@src/Moderation/Schemas/MetaSchema";
 import { PlaceSchema } from "@src/Places/Schemas/PlaceSchema";
 import { PostalAddress } from "@src/Places/Schemas/PostalAddressSchema";
 // import { Room } from "@src/Places/Schemas/RoomSchema";
-import { generateEntityContent } from "@src/GeneratedContent/GenerateContent";
 import { UriObject } from "@src/Database/Schemas/URISchema";
 import { SameAs } from "@src/Database/Schemas/SameAsSchema";
 
@@ -141,9 +140,9 @@ class Place extends AbstractModel {
             nomatimObject: {
                 type: Object,
             },
-            // sameAs: {
-            //     type: [SameAs.schema],
-            // },
+            sameAs: {
+                type: [SameAs.schema],
+            },
             meta: {
                 type: Meta.schema,
             },
@@ -189,7 +188,7 @@ class Place extends AbstractModel {
             // rooms: document.rooms ?? [],
             placeType: document.placeType ?? [],
             nomatimObject: document.nomatimObject ?? {},
-            // sameAs: document.sameAs ?? [],
+            sameAs: document.sameAs ?? [],
             meta: document.meta ?? {},
             uri: document.uri ?? "",
             type: document.type ?? "",

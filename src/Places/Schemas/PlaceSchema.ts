@@ -22,7 +22,7 @@ export interface PlaceSchema extends Document {
     // rooms: [Room];  // NOTE: ==> PAS V1, mais important pour DataScene
     nomatimObject: object;
 
-    // sameAs: SameAS // TODO: ajouter après merge de ref-compat
+    sameAs: SameAs;
 
     meta: Meta;
     uri: UriObject;
