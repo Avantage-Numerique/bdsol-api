@@ -60,24 +60,15 @@ export class JSONLDBuilder {
 
     //Logic of edge case if we should map value
     private static shouldIncludeValue(value: unknown): boolean {
-        if (this.hasValue(value) && this.isNotEmpty(value) && this.isNotEmptyArray(value)) {
-            return true;
-        }
-        return false;
+        return this.hasValue(value) && this.isNotEmptyString(value) && this.isNotEmptyArray(value);
     }
 
-    private static isNotEmpty(value: unknown): boolean {
-        if (value !== "" && value !== "undefined" && value !== "null") {
-            return true;
-        }
-        return false;
+    private static isNotEmptyString(value: unknown): boolean {
+        return value !== "" && value !== "undefined" && value !== "null";
     }
 
     private static hasValue(value: unknown): boolean {
-        if (value !== undefined && value !== null) {
-            return true;
-        }
-        return false;
+        return value !== undefined && value !== null;
     }
 
     private static isNotEmptyArray(value: unknown): boolean {
@@ -86,10 +77,7 @@ export class JSONLDBuilder {
             return true;
         }
         //if it's an array, chceck lenght if > 0
-        if (Array.isArray(value) && value.length > 0) {
-            return true;
-        }
-        return false;
+        return Array.isArray(value) && value.length > 0;
     }
 
     //How to assign value, can allow recursion of subschema
