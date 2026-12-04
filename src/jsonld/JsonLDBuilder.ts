@@ -4,6 +4,14 @@ import { CompatibleEntity, CompatibleOntologiesEnum } from "@src/Compatibility/t
 type MinimalDocument = { type: CompatibleEntity; uri: string };
 
 export class JSONLDBuilder {
+    public static maxDepth: number = 4;
+
+    /**
+     * Recursive static function to build ld+json from document.
+     * @param doc {MinimalDocument}
+     * @param compatibleOntology {CompatibleOntologiesEnum}
+     * @param depth {number}
+     */
     public static build<TDocument extends MinimalDocument>(
         doc: TDocument,
         compatibleOntology: CompatibleOntologiesEnum,
@@ -23,6 +31,7 @@ export class JSONLDBuilder {
         for (const [property, entry] of Object.entries(entityCompatibility.compatibility)) {
             //Parse database object with source function
             const value = entry.export?.(doc);
+
             //Confirm if we should include the result in JSONLD
             if (!this.shouldIncludeValue(value)) {
                 continue;
@@ -51,10 +60,36 @@ export class JSONLDBuilder {
 
     //Logic of edge case if we should map value
     private static shouldIncludeValue(value: unknown): boolean {
-        if (value === undefined || value === null) {
-            return false;
+        if (this.hasValue(value) && this.isNotEmpty(value) && this.isNotEmptyArray(value)) {
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    private static isNotEmpty(value: unknown): boolean {
+        if (value !== "" && value !== "undefined" && value !== "null") {
+            return true;
+        }
+        return false;
+    }
+
+    private static hasValue(value: unknown): boolean {
+        if (value !== undefined && value !== null) {
+            return true;
+        }
+        return false;
+    }
+
+    private static isNotEmptyArray(value: unknown): boolean {
+        //if not an array, ret
+        if (!Array.isArray(value)) {
+            return true;
+        }
+        //if it's an array, chceck lenght if > 0
+        if (Array.isArray(value) && value.length > 0) {
+            return true;
+        }
+        return false;
     }
 
     //How to assign value, can allow recursion of subschema
@@ -67,7 +102,7 @@ export class JSONLDBuilder {
     ): void {
         const handlePropertyValue = (val: unknown) => {
             //détection des entités Mongo populées
-            if (typeof val === "object" && val && "uri" in val && "type" in val && depth < 4) {
+            if (typeof val === "object" && val && "uri" in val && "type" in val && depth < this.maxDepth) {
                 //  - génération récursive du JSON-LD
                 return JSONLDBuilder.build(val as MinimalDocument, ontology, depth + 1);
             } else return val;

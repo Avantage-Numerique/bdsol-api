@@ -49,14 +49,15 @@ export const compatibilityDBProjectToSchemaOrg: CompatibilityOntology = {
                 fields: ["contactPoint.website"],
                 export: (doc) => doc.contactPoint?.website?.url,
             },
-            /* "location": {
-            fields: ["location"],
-            export: (doc) => doc.map(), //map les locations
-        }, */
-            /* "member": {
-            fields: ["team"],
-            export: (doc) => doc.team.map(),//Map members?
-        }, */
+            location: {
+                fields: ["location"],
+                export: (doc) => doc.location, //map les locations
+            },
+            //members[member]
+            member: {
+                fields: ["team.member"],
+                export: (doc) => doc.team.map((teamMember: any) => teamMember.member), //map member ?
+            },
             /* "sponsor": {
             fields: ["sponsor"],
             export: (doc) => doc.sponsor.map(),//Map sponsor?

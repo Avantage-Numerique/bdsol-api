@@ -27,11 +27,6 @@ export const compatibilityDBOrganisationToSchemaOrg: CompatibilityOntology = {
                 fields: ["catchphrase"],
                 export: (doc) => doc.catchphrase,
             },
-            /* "contactPoint": {
-            fields: ["contactPoint"],
-            export: (doc) => doc.contactPoint,
-        }, */
-
             email: {
                 fields: ["contactPoint.email.address"],
                 export: (doc) => doc.contactPoint?.email?.address,
@@ -46,21 +41,21 @@ export const compatibilityDBOrganisationToSchemaOrg: CompatibilityOntology = {
                 export: (doc) => doc.contactPoint?.website?.url,
             },
             //id to entity, à voir
-            /* "location": {
-            fields: ["location"],
-            export: (doc) => doc.map(), //map les locations
-        }, */
-            //id to entity, à voir
-            /* "member": {
-            fields: ["website"],
-            export: (doc) => doc.team.map(),//map member ?
-        }, */
+            location: {
+                fields: ["location"],
+                export: (doc) => doc.location, //map les locations
+            },
+            //members[member]
+            members: {
+                fields: ["members.member"],
+                export: (doc) => doc.team.map((teamMember: any) => teamMember.member), //map member ?
+            },
             //mediaObject ??
             //id to entity, à voir
-            /* "owns": {
-            fields: ["equipment"],
-            export: (doc) => doc.equipment.map(),//map equipment ?
-        }, */
+            /*owns: {
+                fields: ["equipment"],
+                export: (doc) => doc.equipment, //map equipment ?
+            },*/
         },
     },
 };
