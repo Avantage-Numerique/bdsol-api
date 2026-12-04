@@ -1,5 +1,6 @@
 import { CompatibilityOntology } from "../../types";
 import { EntityTypesEnum } from "@src/Entities/EntityTypes";
+import { Html } from "@src/Helpers/Html";
 
 export const compatibilityDBEventToSchemaOrg: CompatibilityOntology = {
     [EntityTypesEnum.event]: {
@@ -18,7 +19,9 @@ export const compatibilityDBEventToSchemaOrg: CompatibilityOntology = {
             },
             description: {
                 fields: ["description"],
-                export: (doc) => doc.description,
+                export: (doc) => {
+                    return Html.sanitizeRemoveHtml(doc.description);
+                },
             },
             disambiguatingDescription: {
                 fields: ["shortDescription"],

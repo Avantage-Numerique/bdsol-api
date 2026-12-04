@@ -1,5 +1,6 @@
 import { CompatibilityOntology } from "../../types";
 import { EntityTypesEnum } from "@src/Entities/EntityTypes";
+import { Html } from "@src/Helpers/Html";
 
 export const compatibilityDBPersonToSchemaOrg: CompatibilityOntology = {
     [EntityTypesEnum.person]: {
@@ -21,7 +22,9 @@ export const compatibilityDBPersonToSchemaOrg: CompatibilityOntology = {
             },
             description: {
                 fields: ["description"],
-                export: (doc) => doc.description,
+                export: (doc) => {
+                    return Html.sanitizeRemoveHtml(doc.description);
+                },
             },
             disambiguatingDescription: {
                 fields: ["shortDescription"],

@@ -1,5 +1,6 @@
 import { CompatibilityOntology } from "../../types";
 import { EntityTypesEnum } from "@src/Entities/EntityTypes";
+import { Html } from "@src/Helpers/Html";
 
 export const compatibilityDBPlaceToSchemaOrg: CompatibilityOntology = {
     [EntityTypesEnum.place]: {
@@ -13,11 +14,15 @@ export const compatibilityDBPlaceToSchemaOrg: CompatibilityOntology = {
             },
             description: {
                 fields: ["description"],
-                export: (doc) => doc.description,
+                export: (doc) => {
+                    return Html.sanitizeRemoveHtml(doc.description);
+                },
             },
             disambiguatingDescription: {
                 fields: ["shortDescription"],
-                export: (doc) => doc.shortDescription,
+                export: (doc) => {
+                    return Html.sanitizeRemoveHtml(doc.shortDescription);
+                },
             },
             streetAddress: {
                 fields: ["address"],
