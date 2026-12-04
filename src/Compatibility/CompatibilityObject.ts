@@ -6,21 +6,21 @@ import { compatibilityDBPlaceToSchemaOrg } from "./Data/SchemaOrg/CompatSchemaOr
 import { compatibilityDBProjectToSchemaOrg } from "./Data/SchemaOrg/CompatSchemaOrgProject";
 import { compatibilityDBTaxonomyToSchemaOrg } from "./Data/SchemaOrg/CompatSchemaOrgTaxonomy";
 
-import { compatibilityDBEquipmentToArtsData } from "./Data/ArtsData/CompatArtsDataEquipment";
+//import { compatibilityDBEquipmentToArtsData } from "./Data/ArtsData/CompatArtsDataEquipment";
 import { compatibilityDBEventToArtsData } from "./Data/ArtsData/CompatArtsDataEvent";
 import { compatibilityDBOrganisationToArtsData } from "./Data/ArtsData/CompatArtsDataOrganisation";
 import { compatibilityDBPersonToArtsData } from "./Data/ArtsData/CompatArtsDataPerson";
 import { compatibilityDBPlaceToArtsData } from "./Data/ArtsData/CompatArtsDataPlace";
-import { compatibilityDBProjectToArtsData } from "./Data/ArtsData/CompatArtsDataProject";
-import { compatibilityDBTaxonomyToArtsData } from "./Data/ArtsData/CompatArtsDataTaxonomy";
+//import { compatibilityDBProjectToArtsData } from "./Data/ArtsData/CompatArtsDataProject";
+//import { compatibilityDBTaxonomyToArtsData } from "./Data/ArtsData/CompatArtsDataTaxonomy";
 
-import { compatibilityDBEquipmentToDataScene } from "./Data/DataScene/CompatDataSceneEquipment";
+//import { compatibilityDBEquipmentToDataScene } from "./Data/DataScene/CompatDataSceneEquipment";
 import { compatibilityDBEventToDataScene } from "./Data/DataScene/CompatDataSceneEvent";
 import { compatibilityDBOrganisationToDataScene } from "./Data/DataScene/CompatDataSceneOrganisation";
 import { compatibilityDBPersonToDataScene } from "./Data/DataScene/CompatDataScenePerson";
 import { compatibilityDBPlaceToDataScene } from "./Data/DataScene/CompatDataScenePlace";
 import { compatibilityDBProjectToDataScene } from "./Data/DataScene/CompatDataSceneProject";
-import { compatibilityDBTaxonomyToDataScene } from "./Data/DataScene/CompatDataSceneTaxonomy";
+//import { compatibilityDBTaxonomyToDataScene } from "./Data/DataScene/CompatDataSceneTaxonomy";
 
 import { CompatibleOntologiesEnum } from "./types";
 import SchemaOrgMetaData from "./Data/SchemaOrg/SchemaOrg";
@@ -35,7 +35,7 @@ export const compatibilityData = {
         ...compatibilityDBPersonToSchemaOrg,
         ...compatibilityDBPlaceToSchemaOrg,
         ...compatibilityDBProjectToSchemaOrg,
-        //...compatibilityDBTaxonomyToSchemaOrg,
+        ...compatibilityDBTaxonomyToSchemaOrg,
     },
 
     [CompatibleOntologiesEnum.Artsdata]: {

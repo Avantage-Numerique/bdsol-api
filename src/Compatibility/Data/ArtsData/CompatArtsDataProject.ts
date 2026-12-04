@@ -5,7 +5,7 @@ import { EntityTypesEnum } from "@src/Entities/EntityTypes";
 export const compatibilityDBProjectToArtsData: CompatibilityOntology = {
     [EntityTypesEnum.project]: {
         "@type": "",
-        description: "",
+        description: "Les projets ne sont pas pris en compte dans le graph d'Artsdata.",
         external: "",
         compatibility: {
             /*name: {

@@ -11,6 +11,8 @@ export const compatibilityDBPlaceToArtsData: CompatibilityOntology = {
             name: {
                 fields: ["name"],
                 export: (doc) => doc.name,
+                description:
+                    "Le nom sous lequel le lieu est le plus couramment connu. Si vous décrivez une salle située dans un bâtiment, par exemple une salle de spectacle, utilisez le nom de cette salle plutôt que celui du bâtiment.",
             },
             geo: {
                 fields: ["latitude", "longitude"],
@@ -19,6 +21,8 @@ export const compatibilityDBPlaceToArtsData: CompatibilityOntology = {
                     latitude: doc.latitude,
                     longitude: doc.longitude,
                 }),
+                description:
+                    "Cette propriété est privilégiée par rapport à l’ajout explicite de la longitude et de la latitude.",
             },
             address: {
                 fields: ["address", "city", "region", "mrc", "province", "postalCode", "country"],
@@ -30,11 +34,13 @@ export const compatibilityDBPlaceToArtsData: CompatibilityOntology = {
                     addressCountry: doc.country, // CAN
                     postalCode: doc.postalCode,
                 }),
-                description: "Sert à décrire un lieu, typiquement associé à une représentation.",
+                description: "L’adresse physique du lieu.",
             },
             disambiguatingDescription: {
                 fields: ["description"],
                 export: (doc) => doc.description,
+                description:
+                    "Une courte description du lieu permettant de le distinguer d’autres éléments semblables. Si cette propriété est laissée vide, Artsdata génère une description de désambiguïsation fondée sur la localité de l’entité.",
             },
             //pas de sameAs de lieux?
             /* image: {

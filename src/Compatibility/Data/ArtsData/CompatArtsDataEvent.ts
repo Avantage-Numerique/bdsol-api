@@ -11,28 +11,30 @@ export const compatibilityDBEventToArtsData: CompatibilityOntology = {
             name: {
                 fields: ["name"],
                 export: (doc) => doc.name,
-                description: "Enter a title by which the event is most likely to be searched and recognized.",
+                description:
+                    "Saisissez une appellation par laquelle l'événement est susceptible d'être recherché et reconnu. ",
             },
             description: {
                 fields: ["description"],
                 export: (doc) => doc.description,
                 description:
-                    "Enter a short description of the event. Don’t repeat other facts like date and location. Instead, add that information to the respective properties.",
+                    "Courte description de l'événement. Ne répétez pas des informations factuelles tels que la date et le lieu. Ajoutez-les plutôt aux propriétés correspondantes.",
             },
             eventAttendanceMode: {
                 fields: ["eventFormat"],
                 export: (doc) => doc.eventFormat,
                 description:
-                    "Identify the manner in which audiences attend the event, such as online, offline, or mixed. For the complete list, see EventAttendanceModeEnumeration.",
+                    "Manière dont les publics assistent à l'événement, telle qu'en ligne, hors ligne ou hybride.",
             },
             startDate: {
                 fields: ["startDate"],
                 export: (doc) => doc.startDate,
-                description: "Enter the date and time when the event begins, in ISO 8601 date format.",
+                description: "Date et l'heure de début de l'événement, au format ISO 8601.",
             },
             endDate: {
                 fields: ["endDate"],
                 export: (doc) => doc.endDate,
+                description: "Date et l'heure de fin de l'événement, au format ISO 8601.",
             },
             duration: {
                 fields: [],
@@ -42,14 +44,13 @@ export const compatibilityDBEventToArtsData: CompatibilityOntology = {
                 // https://www.npmjs.com/package/iso8601-duration
                 // native polyfill : https://www.npmjs.com/package/@js-temporal/polyfill
                 export: (doc) => doc.endDate - doc.startDate,
-                description:
-                    "Enter the length from the startDate to the endDate of the event, in ISO 8601 date format.",
+                description: "Durée entre la date de début et la date de fin de l'événement, au format ISO 8601.",
             },
             location: {
-                fields: [],
-                export: (doc) => ({}),
                 description:
-                    "Enter where the event takes place. In the case of a physical venue, the value should be as precise as possible (for example, the performance hall inside the building instead of the building itself). For disambiguation and reconciliation purposes, it is strongly recommended to assign a sameAs link to the place’s Wikidata or Artsdata URI. ",
+                    "Le lieu où, par exemple, un événement se déroule, une organisation est située ou une action a lieu.",
+                fields: ["location"],
+                export: (doc) => doc.location, //map les locations
             },
 
             // additionalType
