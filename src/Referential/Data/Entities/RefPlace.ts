@@ -6,7 +6,7 @@ import { refMainImageLink } from "@ref/Data/RelationLinks/RefMainImageLink";
 import { RefSchema } from "@ref/Data/types";
 import { createRefType } from "@ref/Data/utils";
 import { refMeta } from "../SubSchema/RefMeta";
-import { refLocation } from "../SubSchema/RefLocation";
+import { refPostalAddress } from "../SubSchema/RefPostalAddress";
 import { refUri } from "../Properties/RefUri";
 import { refSameAs } from "../SubSchema/RefSameAs";
 
@@ -17,8 +17,29 @@ export const refPlace: RefSchema = {
         name: refName,
         description: refDescription,
         shortDescription: refShortDescription,
+        latitude: {
+            cardinality: "0..1",
+            type: createRefType("string"),
+        },
+        longitude: {
+            cardinality: "0..1",
+            type: createRefType("string"),
+        },
+        placeType: {
+            cardinality: "0..1",
+            type: createRefType("string"),
+        },
         mainImage: refMainImageLink,
-        ...refLocation.fields,
+        postalAddress: {
+            cardinality: "0..1",
+            type: createRefType("object"),
+            fields: refPostalAddress.fields,
+        },
+        nomatimObject: {
+            cardinality: "0..1",
+            type: createRefType("object"),
+            fields: {},
+        },
         sameAs: {
             cardinality: "0..N",
             type: createRefType("object"),
@@ -30,11 +51,5 @@ export const refPlace: RefSchema = {
             fields: refMeta.fields,
         },
         uri: refUri,
-
-        /* {
-            //À MODIFIER QUAND ON VA MERGE LA BRANCHE DE CARTE.
-            ...refLocation,
-            note: "Présentement pas dans un objet 'location', mais chaque valeur est directement dans l'entité.",
-        }, */
     },
 };

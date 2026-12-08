@@ -1,8 +1,8 @@
 import { RefSchema } from "@ref/Data/types";
 import { createRefType } from "@ref/Data/utils";
-import { refMeta } from "./RefMeta";
+import { refSubMeta } from "./RefSubMeta";
 
-export const refLocation: RefSchema = {
+export const refPostalAddress: RefSchema = {
     type: createRefType("object"),
     fields: {
         address: {
@@ -33,18 +33,10 @@ export const refLocation: RefSchema = {
             cardinality: "0..1",
             type: createRefType("string"),
         },
-        latitude: {
-            cardinality: "0..1",
-            type: createRefType("string"),
-        },
-        longitude: {
-            cardinality: "0..1",
-            type: createRefType("string"),
-        },
-        meta: {
+        subMeta: {
             cardinality: "0..1",
             type: createRefType("object"),
-            fields: refMeta.fields,
+            fields: refSubMeta.fields,
         },
     },
 };

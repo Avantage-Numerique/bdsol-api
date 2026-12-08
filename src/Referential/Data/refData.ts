@@ -36,7 +36,7 @@ import { refEquipmentLink } from "./RelationLinks/RefEquipmentLink";
 import { refMainImageLink } from "./RelationLinks/RefMainImageLink";
 import { refOrganisationLink } from "./RelationLinks/RefOrganisationLink";
 import { refPlaceLink } from "./RelationLinks/RefPlaceLink";
-import { refLocation } from "@ref/Data/SubSchema/RefLocation";
+import { refPostalAddress } from "@src/Referential/Data/SubSchema/RefPostalAddress";
 
 //Vocabularies
 import { refAttendanceMode } from "@ref/Data/Vocabularies/RefAttendanceMode";
@@ -60,7 +60,7 @@ export const refData: RefData = {
     },
 
     subschemas: {
-        Location: refLocation,
+        Location: refPostalAddress,
         SkillGroup: refSkillGroup,
         DomainList: refDomainList,
         ContactPoint: refContactPoint,
