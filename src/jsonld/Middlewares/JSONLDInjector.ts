@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import JSONLDController from "../Controllers/JSONLDController";
+import { CompatibleOntologiesEnum } from "@src/Compatibility/types";
+import LogHelper from "@src/Monitoring/Helpers/LogHelper";
 
 export function injectJSONLD() {
     /**
@@ -10,15 +12,18 @@ export function injectJSONLD() {
      * @return Promise<Response<any, Record<string, any>> | undefined>
      */
     return (req: Request, res: Response, next: NextFunction) => {
-        let jsonLDforResult;
+        let jsonLDForResult;
         try {
-            jsonLDforResult = JSONLDController.getInstance().createJsonLDForDocument(res.serviceResponse.data);
+            jsonLDForResult = JSONLDController.getInstance().createJsonLDForDocument(
+                res.serviceResponse.data,
+                CompatibleOntologiesEnum.Schemaorg
+            );
         } catch (error) {
-            console.error("Failed to generate JSONLD from aggregation (controller.single)", error);
+            LogHelper.error("Failed to generate JSONLD from aggregation (controller.single)", error);
         }
 
-        if (jsonLDforResult !== undefined) {
-            Object.defineProperty(res.serviceResponse.data, "_jsonld", { value: jsonLDforResult, enumerable: true });
+        if (jsonLDForResult !== undefined) {
+            Object.defineProperty(res.serviceResponse.data, "_jsonld", { value: jsonLDForResult, enumerable: true });
         }
 
         next();

@@ -1,6 +1,48 @@
 {
     "versions": [
         {
+            "label": "LD+JSON, identifiants uniques et pérennes",
+            "value": "1.1.0",
+            "date": "2026-12-07",
+            "description": "Mise à jour importante pour les données structurées d'AVNU.",
+            "notes": [
+                {
+                    "value": "LD+JSON dynamique pour les entités"
+                },
+                {
+                    "value": "Identifiant unique et pérenne sous forme d'URI Pour AVNU"
+                },
+                {
+                    "value": "Version 1.1 de la compatibilité pour générer du LD+JSON pour Artsdata, Data scène et AVNU (schema.org)"
+                },
+                {
+                    "value": "Référentiel adapté pour la nouvelle structure de la compatibilité"
+                },
+                {
+                    "value": "Ajout des sameAs pour les équipements"
+                },
+                {
+                    "value": "Ajustement et corrections mineures"
+                },
+                {
+                    "value": "<strong>Équipe</strong>",
+                    "additionnalClasses": "pt-3 pb-2"
+                },
+                {
+                    "value": "<strong>Frédéric Rivard</strong>, Backend et front-end"
+                },
+                {
+                    "value": "<strong>Jeanne Perrin</strong> web design et UX"
+                },
+                {
+                    "value": "<strong>Jules Luzy-Riopel</strong>, Backend, front-end"
+                },
+                {
+                    "value": "<strong>Marc-André Martin</strong>, Backend, front-end et responsable du développement"
+                }
+            ]
+        },
+        {
             "label": "Version de maintenance",
             "value": "1.0.5",
             "date": "2026-11-18",
