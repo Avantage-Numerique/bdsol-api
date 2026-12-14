@@ -18,7 +18,7 @@ export class ApiErrorHandler {
          */
         return async function (err: Error, req: Request, res: Response, next: NextFunction) {
             const httpError: HttpError = err as HttpError;
-            LogHelper.error("ApiErrorHandler", httpError.message);
+            LogHelper.error("ApiErrorHandler", httpError.status, httpError.message);
             return res
                 .status(httpError.status || 500)
                 .json(ErrorResponse.create(httpError, httpError.status, httpError.message))

@@ -95,7 +95,7 @@ class SearchRoutes extends AbstractRoute {
     }
 
     public setupAuthRoutes(): express.Router {
-        return this.routerInstance;
+        return this.routerInstanceAuthentification;
     }
 
     public setupAdditionnalAuthRoutes(router: express.Router): express.Router {

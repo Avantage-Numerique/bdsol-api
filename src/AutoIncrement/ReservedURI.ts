@@ -8,8 +8,12 @@ export type ReservedUriType = {
     comment?: string;
 };
 
+/**
+ * Dev id test for the feature of reservice UID URI on creation.
+ * @todo make that environnement based and external to git
+ */
 const ReservedUri: ReservedUriType[] = [
-    {
+    /*{
         seq: 21,
         entityType: EntityTypeFactory.Person,
         targetObjectId: "6a2322145dc0df7c499e3ecc",
@@ -37,7 +41,7 @@ const ReservedUri: ReservedUriType[] = [
         //targetSlug: "format-de-date-2",
         comment: "Réservé pour 'format de date'",
     },
-    /* {
+     {
         seq: 54,
         entityType: EntityTypeFactory.Equipment,
         targetObjectId: "668c1a50688c7bc31c444ff0",

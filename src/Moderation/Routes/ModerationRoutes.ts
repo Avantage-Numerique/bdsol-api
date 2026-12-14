@@ -35,7 +35,7 @@ class ModerationRoutes {
     }
 
     public setupAuthRoutes(): express.Router {
-        return this.routerInstance;
+        return this.routerInstanceAuthentification;
     }
 
     /**

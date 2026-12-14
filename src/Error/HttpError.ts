@@ -48,7 +48,7 @@ export default class HttpError extends Error {
     }
 
     static Unauthorized(message: string = "") {
-        const msg: string = message !== "" ? message : "Ce chemin d'accès nécessiste un token pour être utilisé.";
+        const msg: string = message !== "" ? message : "Ce chemin d'accès nécessite un token pour être utilisé.";
 
         LogHelper.error(ReasonPhrases.UNAUTHORIZED, StatusCodes.UNAUTHORIZED, msg);
 
