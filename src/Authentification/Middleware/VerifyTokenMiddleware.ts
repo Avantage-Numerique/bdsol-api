@@ -4,6 +4,7 @@ import LogHelper from "../../Monitoring/Helpers/LogHelper";
 import HttpError from "../../Error/HttpError";
 
 /**
+ * @deprecated moved to the static class + middleware getter-ish
  * The VerifyTokenMIddleware anonymous function.
  * @param req {Request}
  * @param res {Response}
@@ -44,7 +45,6 @@ const verifyTokenMiddleware = async (req: Request, res: Response, next: NextFunc
             return;
         }
     }
-
     next(HttpError.Unauthorized("Token verification failed."));
     return;
 };

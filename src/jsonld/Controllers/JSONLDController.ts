@@ -1,6 +1,9 @@
 import { JSONLDBuilder } from "@src/jsonld/JsonLDBuilder";
 import { CompatibleOntologiesEnum } from "@src/Compatibility/types";
 import EntityModelFactory from "@src/Abstract/EntityModelFactory";
+import { avnuUIDBaseUri } from "@src/Data/ApiData";
+import { ErrorResponse } from "@src/Http/Responses/ErrorResponse";
+import { ReasonPhrases, StatusCodes } from "http-status-codes";
 
 class JSONLDController {
     /** @private @static Singleton instance */
@@ -20,14 +23,14 @@ class JSONLDController {
 
     public async getJsonLDByUri(uri: string, ontology: string = "schema.org"): Promise<object | false> {
         if (!Object.values(CompatibleOntologiesEnum).includes(ontology as CompatibleOntologiesEnum)) {
-            throw new Error("Unknown ontology");
+            return ErrorResponse.create(new Error(ReasonPhrases.NOT_FOUND), StatusCodes.NOT_FOUND, "Unknown ontology");
         }
 
         const modelsWithUri = EntityModelFactory.getAllModels().filter((model) => model?.instance.schema.path("uri"));
 
         const promiseDocuments = [];
         for (const model of modelsWithUri) {
-            promiseDocuments.push(model?.instance.mongooseModel.findOne({ uri: "http://avnu.ca/entity/" + uri }));
+            promiseDocuments.push(model?.instance.mongooseModel.findOne({ uri: avnuUIDBaseUri + uri }));
         }
 
         const documents = (await Promise.all(promiseDocuments)).filter((v) => v);
@@ -37,11 +40,14 @@ class JSONLDController {
             return this.createJsonLDForDocument(doc, ontology);
         }
 
-        throw new Error("Document not found");
+        return ErrorResponse.create(new Error(ReasonPhrases.NOT_FOUND), StatusCodes.NOT_FOUND, "Entity not found");
     }
 
     /**
-     *
+     * @deprecated
+     * @param collection {string}
+     * @param entityId {string} Objectid string
+     * @param ontology {string} string of the target ontology
      * @throws {Error} If the `collection` param is invalid (`model` or `ref` not found)
      */
     public async getJsonLDForEntityAndId(

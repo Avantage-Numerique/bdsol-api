@@ -44,6 +44,9 @@ class EntityModelFactory {
         return instance;
     }
 
+    /**
+     * @todo allow first refactor if instance return type, instance, else return undefined.
+     */
     public static getAllModels() {
         return EntityTypeFactory.typeList
             .map((type) => {

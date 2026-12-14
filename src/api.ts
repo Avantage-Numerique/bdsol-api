@@ -11,7 +11,7 @@ import { OrganisationsRoutes } from "./Organisations/Routes/OrganisationsRoutes"
 import { TaxonomyRoutes } from "./Taxonomy/Routes/TaxonomyRoutes";
 import { UsersHistoryRoutes } from "./UserHistory/Routes/UsersHistoryRoutes";
 import { MediasRoutes } from "./Media/Routes/MediasRoutes";
-import { verifyTokenMiddleware } from "@auth/Middleware/VerifyTokenMiddleware";
+import { VerifyTokenMiddleware } from "@auth/Middleware/VerifyTokenMiddleware";
 import { PublicUserRequest } from "@auth/Middleware/PublicUserRequest";
 import LogHelper from "./Monitoring/Helpers/LogHelper";
 import { ApiErrorHandler } from "./Error/Middlewares/ApiErrorHandler";
@@ -286,7 +286,11 @@ export default class Api {
          * Init all the entities routes from theirs managers.
          */
         for (const route of this.entitiesRoutes) {
-            this.mainRouter.use(route.baseRoute, verifyTokenMiddleware, route.manager.setupAuthRoutes());
+            this.mainRouter.use(
+                route.baseRoute,
+                VerifyTokenMiddleware.middlewareFunction(),
+                route.manager.setupAuthRoutes()
+            );
         }
     }
 
