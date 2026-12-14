@@ -72,7 +72,7 @@ class JSONLDRoutes extends AbstractRoute {
     public async getJsonLDByUriHandler(req: Request, res: Response, next: NextFunction): Promise<any> {
         const { params } = req;
         const { ontology } = req.query;
-        //santize query there.
+        //sanitize query there.
         let jsonldContent;
         try {
             if (ontology && typeof ontology !== "string") {
@@ -82,8 +82,8 @@ class JSONLDRoutes extends AbstractRoute {
             jsonldContent = await this.controllerInstance.getJsonLDByUri(params.uid, ontology);
         } catch (e) {
             res.serviceResponse = ErrorResponse.create(
-                new Error(ReasonPhrases.BAD_REQUEST),
-                StatusCodes.BAD_REQUEST,
+                new Error(ReasonPhrases.NOT_FOUND),
+                StatusCodes.NOT_FOUND,
                 String(e)
             );
             return next();
@@ -104,8 +104,8 @@ class JSONLDRoutes extends AbstractRoute {
             jsonldContent = await this.controllerInstance.getJsonLDByUri(params.uid, ontology);
         } catch (e) {
             res.serviceResponse = ErrorResponse.create(
-                new Error(ReasonPhrases.BAD_REQUEST),
-                StatusCodes.BAD_REQUEST,
+                new Error(ReasonPhrases.NOT_FOUND),
+                StatusCodes.NOT_FOUND,
                 String(e)
             );
             return next();
